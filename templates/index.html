@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InfoVis Project</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<div id="controls">
+    <h3>Airbnb Apartment Filters</h3>
+
+    <label>
+        <input type="checkbox" id="transportFilter">
+        Near transport --- Max transport distance (m):
+        <input type="number" id="transportDistance" min="0" value="500">
+    </label>
+
+    <label>
+        <input type="checkbox" id="supermarketFilter">
+        Supermarket nearby --- Max supermarket distance (m):
+        <input type="number" id="supermarketDistance" min="0" value="500">
+    </label>
+
+    <label>
+        <input type="checkbox" id="pharmacyFilter">
+        Pharmacy nearby --- Min pharmacies in 500m (Count):
+        <input type="number" id="pharmacyCount" min="1" value="1">
+    </label>
+
+    <label>
+        <input type="checkbox" id="cafeFilter">
+        Cafes nearby --- Min cafes in 500m (Count):
+        <input type="number" id="cafeCount" min="1" value="3">
+    </label>
+
+    <label>
+        <input type="checkbox" id="barFilter">
+        Bars/Pubs nearby --- Min Bars/Pubs in 500m (Count):
+    <input type="number" id="barCount" min="1" value="1">
+    </label>
+    <br>
+
+    <label>
+        <input type="checkbox" id="homeFilter">
+        Entire home
+    </label>
+
+    <label>
+        <input type="checkbox" id="roomFilter">
+        Private room
+    </label>
+
+    <label>
+        Min price:
+        <input type="range" id="minpriceFilter" min="10" max="1000" step="10" value="10">
+        <span id="minpriceValue">10</span>€
+    </label>
+    <label>
+        Max price:
+        <input type="range" id="priceFilter" min="10" max="1000" step="10" value="1000">
+        <span id="priceValue">1000</span>€
+    </label>
+
+    <label>
+        Min rating:
+        <input type="range" id="ratingFilter" min="0" max="5" step="0.1" value="0">
+        <span id="ratingValue">0</span>⭐
+    </label>
+    <br>
+    
+    <label>
+        <input type="checkbox" id="revFilter">
+        Has reviews --- Min reviews (Count):
+        <input type="number" id="revCount" min="1" value="1">
+    </label>
+
+    <hr>
+
+    <h3>Neighbourhood Map</h3>
+
+    <label>
+        <input type="checkbox" id="choroplethToggle"> Show overlay
+    </label>
+
+    <label>
+        Metric:
+        <select id="choroplethMetric">
+            <option value="median_price">Median Price (€)</option>
+            <option value="median_rating">Median Rating</option>
+            <option value="median_transport_distance_m">Transport Distance (m)</option>
+            <option value="avg_poi_count_500m">POI Count (500m)</option>
+        </select>
+    </label>
+</div>
+
+
+<script src="/static/map.js"></script>
+<script src="/static/radar.js"></script>
+<script src="/static/histogram.js"></script>
+<script src="/static/neighbourhoods_map.js"></script>
+<script src="/static/scatterplot.js"></script>
+
+<script>
+const panels = [
+  { btn: 'radar-toggle-btn',   panel: 'radar-panel'   },
+  { btn: 'scatter-toggle-btn', panel: 'scatter-panel' },
+  { btn: 'hist-toggle-btn',    panel: 'hist-panel'    }
+];
+
+panels.forEach(({ btn, panel }) => {
+  document.getElementById(btn).addEventListener('click', () => {
+    panels.forEach(({ panel: p }) => {
+      if (p !== panel) document.getElementById(p).classList.remove('open');
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+</body>
+</html>

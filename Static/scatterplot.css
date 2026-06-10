@@ -1,0 +1,151 @@
+/* ── Scatter Plot Panel ── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap');
+
+#scatter-toggle-btn {
+  position: fixed;
+  top: 130px;
+  right: 20px;
+  z-index: 1000;
+  background: #ffffff;
+  color: #34d399;
+  border: 2px solid #34d399;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transition: all 0.2s;
+}
+
+#scatter-toggle-btn:hover { background: #34d399; color: #ffffff; }
+
+#scatter-panel {
+  position: fixed;
+  top: 0;
+  right: -100vw;
+  width: 92vw;
+  max-width: 1100px;
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid #e0e0e0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.15);
+}
+
+#scatter-panel.open { right: 0; }
+
+.sc-header {
+  padding: 24px 32px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.sc-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #1a1a2e; margin: 0; }
+.sc-header p { color: #555555; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; margin: 5px 0 0; }
+
+.sc-close {
+  background: transparent; border: 1px solid #e0e0e0; color: #555555;
+  border-radius: 8px; width: 34px; height: 34px;
+  cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; flex-shrink: 0;
+}
+.sc-close:hover { border-color: #1a1a2e; color: #1a1a2e; }
+
+.sc-body { display: flex; flex: 1; overflow: hidden; }
+
+.sc-controls {
+  width: 210px; flex-shrink: 0;
+  padding: 20px 16px;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.sc-controls::-webkit-scrollbar { width: 3px; }
+.sc-controls::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 2px; }
+
+.sc-control-group label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #555555;
+  margin-bottom: 10px;
+}
+
+.sc-axis-btns { display: flex; flex-direction: column; gap: 6px; }
+
+.sc-axis-btn {
+  padding: 7px 10px; border-radius: 7px;
+  border: 1px solid #e0e0e0; background: transparent;
+  color: #555555; font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; cursor: pointer; text-align: left;
+  transition: all 0.15s;
+}
+.sc-axis-btn.active { border-color: #34d399; color: #34d399; background: rgba(52,211,153,0.08); }
+.sc-axis-btn:hover { background: rgba(0,0,0,0.03); }
+
+.sc-selected-box {
+  background: #f8f9fa; border: 1px solid #e0e0e0;
+  border-radius: 10px; padding: 12px;
+  min-height: 60px;
+}
+
+.sc-stat-box {
+  background: #f8f9fa; border: 1px solid #e0e0e0;
+  border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.sc-stat {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
+}
+.sc-stat span { color: #555555; }
+.sc-stat strong { color: #1a1a2e; font-size: 0.78rem; }
+
+.sc-legend {
+  display: flex; flex-direction: column; gap: 5px;
+  max-height: 300px; overflow-y: auto;
+}
+.sc-legend::-webkit-scrollbar { width: 3px; }
+.sc-legend::-webkit-scrollbar-thumb { background: #e0e0e0; }
+
+.sc-legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: #555555;
+  padding: 3px 6px; border-radius: 6px; transition: background 0.1s;
+}
+.sc-legend-item:hover { background: rgba(0,0,0,0.04); }
+.sc-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.sc-chart-area {
+  flex: 1; display: flex; flex-direction: column;
+  padding: 16px 16px 8px; position: relative;
+}
+
+#scatterCanvas { flex: 1; display: block; width: 100%; cursor: default; }
+
+.sc-axis-x {
+  text-align: center; font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem; color: #555555; margin-top: 4px;
+}
+
+.sc-tooltip {
+  position: fixed; background: #ffffff; border: 1px solid #e0e0e0;
+  border-radius: 10px; padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: #1a1a2e;
+  pointer-events: none; z-index: 9999; display: none;
+  line-height: 1.8; box-shadow: 0 4px 20px rgba(0,0,0,0.12); max-width: 200px;
+}
+.sc-tooltip strong { display: block; margin-bottom: 4px; font-size: 0.85rem; color: #34d399; }
